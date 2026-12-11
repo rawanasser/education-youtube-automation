@@ -1,0 +1,65 @@
+{
+  "video_id": "short-001",
+  "status": "draft_for_human_approval",
+  "language": "en",
+  "format": "youtube_short",
+  "aspect_ratio": "9:16",
+  "target_duration_seconds": 42,
+  "topic": "Gyroscopic precession",
+  "title": "Why Does a Spinning Wheel Turn Sideways?",
+  "description": "A spinning wheel can behave in a surprising way when you try to tilt it. This short explains angular momentum and gyroscopic precession.",
+  "scientific_review": {
+    "core_claim": "A torque changes the direction of a spinning wheel's angular momentum. For a suitable applied torque, the wheel's axis moves sideways in a motion called gyroscopic precession.",
+    "caveat": "The wheel does not become impossible to tilt. The observed motion depends on how the wheel is supported and where the force is applied.",
+    "avoid_claims": [
+      "A spinning wheel cannot be tilted.",
+      "Angular momentum prevents all changes in the wheel's orientation."
+    ]
+  },
+  "narration": "Try to tilt a spinning bicycle wheel. Its motion may surprise you: instead of simply moving the way you push, the wheel can turn sideways. Here's why. A spinning wheel has angular momentum, a quantity that describes its rotational motion and direction. When you apply a torque, you change that angular momentum. With the right setup, the wheel's axis moves around rather than simply tipping over. That motion is called gyroscopic precession. Spin the wheel faster, and its angular momentum is larger, so the same torque produces a slower change in its direction. This is not magic. It's rotational physics.",
+  "scenes": [
+    {
+      "start": 0,
+      "end": 5,
+      "visual": "Close-up of a bicycle wheel spinning, held securely by its axle against a clean dark background.",
+      "caption": "TRY TO TILT A SPINNING WHEEL",
+      "motion": "Fast push-in toward the rotating rim."
+    },
+    {
+      "start": 5,
+      "end": 12,
+      "visual": "Show a controlled demonstration of a spinning wheel on an axle responding sideways when torque is applied.",
+      "caption": "WHY DOES IT TURN SIDEWAYS?",
+      "motion": "Brief slow motion, then freeze on the axle direction."
+    },
+    {
+      "start": 12,
+      "end": 22,
+      "visual": "Simple 3D wheel diagram with a rotation arrow and an angular-momentum vector along the axle.",
+      "caption": "ANGULAR MOMENTUM",
+      "motion": "Rotate the wheel and keep the vector visibly aligned with its spin axis."
+    },
+    {
+      "start": 22,
+      "end": 33,
+      "visual": "Show an applied torque vector and the wheel axis tracing a precession path.",
+      "caption": "TORQUE CHANGES ITS DIRECTION",
+      "motion": "Animate the axis direction changing sideways; do not depict the wheel as rigidly locked."
+    },
+    {
+      "start": 33,
+      "end": 42,
+      "visual": "Return to the real spinning-wheel demonstration, then finish on a clean title card.",
+      "caption": "THAT'S GYROSCOPIC PRECESSION",
+      "motion": "Pull back to reveal the complete demonstration."
+    }
+  ],
+  "production": {
+    "voice": "English narration, clear neutral delivery",
+    "captions": "Burned-in English subtitles, synchronized to narration",
+    "music": "Optional, low-volume, licensed or original background audio",
+    "visuals": "Original diagrams and generated animation; do not reuse other creators' footage without permission",
+    "approval_required": true,
+    "publish_automatically": false
+  }
+}
