@@ -109,7 +109,7 @@ def frame_for_scene(scene_index: int, local_t: float, caption: str) -> Image.Ima
 
 
 def split_sentences(text: str) -> list[str]:
-    return [s.strip() for s in re.split(r"(?<=[.!?])\\s+", text.strip()) if s.strip()]
+    return [s.strip() for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s.strip()]
 
 
 def write_srt(narration: str, duration: float, destination: Path) -> None:
@@ -130,7 +130,7 @@ def write_srt(narration: str, duration: float, destination: Path) -> None:
 
     with destination.open("w", encoding="utf-8") as handle:
         for i, (start, end, sentence) in enumerate(entries, 1):
-            handle.write(f"{i}\\n{stamp(start)} --> {stamp(end)}\\n{sentence}\\n\\n")
+            handle.write(f"{i}\n{stamp(start)} --> {stamp(end)}\n{sentence}\n\n")
 
 
 def audio_duration(path: Path) -> float:
