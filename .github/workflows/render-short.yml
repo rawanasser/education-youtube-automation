@@ -1,0 +1,49 @@
+name: Render YouTube Short
+
+on:
+  workflow_dispatch:
+    inputs:
+      brief:
+        description: JSON content brief to render
+        required: true
+        default: content/shorts/001_gyroscopic_precession.json
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install free rendering tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core
+          python -m pip install --upgrade pip
+          python -m pip install Pillow
+
+      - name: Render draft video
+        run: python render_short.py --brief "${{ inputs.brief }}"
+
+      - name: Verify output video
+        run: |
+          test -s output/short-001/review.mp4
+          ffprobe -v error -show_entries stream=codec_name,width,height -of json output/short-001/review.mp4
+
+      - name: Upload draft for human approval
+        uses: actions/upload-artifact@v4
+        with:
+          name: short-001-review
+          path: output/short-001/
+          retention-days: 14
+          if-no-files-found: error
