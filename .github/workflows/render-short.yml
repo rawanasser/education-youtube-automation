@@ -8,6 +8,13 @@ on:
         required: true
         default: content/shorts/001_gyroscopic_precession.json
         type: string
+  push:
+    branches:
+      - feature/short-video-renderer
+    paths:
+      - ".github/workflows/render-short.yml"
+      - "render_short.py"
+      - "content/shorts/**"
 
 permissions:
   contents: read
@@ -33,7 +40,7 @@ jobs:
           python -m pip install Pillow
 
       - name: Render draft video
-        run: python render_short.py --brief "${{ inputs.brief }}"
+        run: python render_short.py --brief "${{ inputs.brief || 'content/shorts/001_gyroscopic_precession.json' }}"
 
       - name: Verify output video
         run: |
